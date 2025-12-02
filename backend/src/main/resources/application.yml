@@ -1,0 +1,68 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/throne_mind_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  web:
+    resources:
+      static-locations:
+        - classpath:/static/
+        - file:./media/
+
+  ai:
+    openai:
+      api-key: {OPENAI_API_KEY}
+      base-url: https://api.openai.com/v1
+      image:
+        options:
+          model: ${app.image.model}
+          size: ${app.image.size}
+          style: natural
+          quality: standard
+          n: 1
+          response-format: url
+
+logging:
+  level:
+    com.nbenliogludev.backend: INFO
+    org.springframework.web: INFO
+
+app:
+  image:
+    model: gpt-image-1
+    size: 1024x1024
+  media:
+    dir: ${user.dir}/media
+
+application:
+  security:
+    jwt:
+      secret-key: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970" # HEX (used with Decoders.HEX)
+      expiration: 86400000
+      refresh-token:
+        expiration: 604800000
+
